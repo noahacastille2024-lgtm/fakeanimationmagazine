@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- NOTE: "MainArticle" needs a space and should be descriptive (50-60 chars).
+         Example: "Gachiakuta Review | Animation Magazine" -->
+    <title>MainArticle</title>
+
+    <!-- SEO MEAT TAGS -->
+    <meta name="description"
+        content="FRAME is a creative media magazine dedicated to visual storytelling. Discover photography, design, filmaking, and brand indentity stories from creators worldwide.">
+    <meta name="keywords"
+        content="creative mdeia, photography, visual storytelling, design, filmaking, brand identity, FRAME magazine">
+    <meta name="author" content="FRAME Magazine - CMI-3315-002 Web Design">
+
+    <!-- OPEN GRAPH - OG -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://okraishan.github.io/frame-project/">
+    <meta property="og:title" content="FRAME - Creative Media Magazine">
+    <meta property="og:description"
+        content="FRAME is a creative media magazine dedicated to visual storytelling. Discover photography, design, filmaking, and brand indentity stories from creators worldwide.">
+    <meta property="og:image" content="https://okraishan.github.io/frame-project/assets/images/frane-og.webp">
+    <!-- W:1200 - H:630 -->
+
+    <!-- TWITTER TAGS -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FRAME - Creative Media Magazine">
+    <meta name="twitter:description"
+        content="FRAME is a creative media magazine dedicated to visual storytelling. Discover photography, design, filmaking, and brand indentity stories from creators worldwide.">
+    <meta name="twitter:image" content="https://okraishan.github.io/frame-project/assets/images/frane-og.webp">
+
+    <!-- NOTE: This page loads DIFFERENT Google Fonts (Inter + Syne) than index.html
+         (which loads Fira Sans Condensed + Oswald + Quicksand). All pages should use the
+         SAME fonts for a cohesive design system. Pick one set and use it everywhere. -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Syne:wght@400..800&display=swap"
+        rel="stylesheet">
+    <!-- ICONs -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="page-header" role="banner">
+        <span class="nav-logo">Animation Magazine</span>
+
+
+        <input type="checkbox" id="ham-toggle" class="ham-checkbox">
+        <label for="ham-toggle" class="ham-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav class="main-nav" aria-label="Main naviagtion">
+            <!-- NOTE: aria-current="page" should be on the CURRENT page’s link, not Home.
+                 Move it to the Main Article link since that’s the page we’re on. -->
+            <a href="index.html" class="nav-link" aria-current="page">Home</a>
+            <a href="Main-Article.html" class="nav-link active">Main Article</a>
+            <a href="Types-of-Articles-Offered.html" class="nav-link">Types of Articles Offered</a>
+            <a href="About.html" class="nav-link">About</a>
+            <a href="Gallery.html" class="nav-link">Gallery</a>
+        </nav>
+        <a href="#" class="nav-cta">Subscribe to Our Magazine</a>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- HERO -->
+        <!-- NOTE: role="Article-banner" is NOT a valid ARIA role. Remove it. -->
+        <section class="Article-hero-section" role="Article-banner">
+            <figure class="article-image-wrapper">
+                <!-- NOTE: Image filename has a space ("Gachiakuta Poster.webp") — use hyphens
+                     instead: "Gachiakuta-Poster.webp". Spaces cause URL encoding issues. -->
+                <!-- NOTE (GOOD): Nice alt text on the hero image! -->
+                <img src="images/Gachiakuta Poster.webp" alt="Bold Visual of Gachiakuta" class="article-image">
+            </figure>
+        </section>
+
+        <!-- ARTICLE -->
+        <!-- NOTE: "aria-labelledy" typo again — should be "aria-labelledby" -->
+        <section id="watch" class="article-section" aria-labelledy="article-header">
+            <div class="section-intro">
+                <!-- NOTE: You have <h2> here as a section heading, then <h1> for the article title below.
+                     This creates a broken heading hierarchy — h2 should not come BEFORE h1.
+                     The article title should be the <h1>, and "Review of the Week" should be a label or subtitle. -->
+                <h2 class="section-heading" id="article-header">Review of the Week</h2>
+            </div>
+
+            <article class="article-card">
+                <!-- NOTE: class="article body" has a SPACE which creates TWO separate classes
+                     ("article" and "body"). You likely meant class="article-body" with a hyphen. -->
+                <div class="article body">
+                    <h1 class="article-title">Gachiakuta Review</h1>
+                    <!-- NOTE: The byline should NOT be an <h2>. A byline is metadata, not a heading.
+                         Use a <p> tag with a class instead. Using <h2> for the byline breaks heading hierarchy.
+                         Example: <p class="article-byline">BY NOAH CASTILLE | April 1, 2026</p>
+                         Also consider wrapping the date in a <time datetime="2026-04-01"> for semantics. -->
+                    <h2 class="article-subheading">BY NOAH CASTILLE | April 1, 2026</h2>
+
+                    <!-- NOTE: CRITICAL HTML ERROR — The first <p> tag below is NEVER closed.
+                         You have <p>...text...<br> then immediately open another <p>.
+                         When the browser sees a new <p>, it auto-closes the previous one, but the <br>
+                         between paragraphs is invalid. Remove the <br> tags between paragraphs —
+                         use CSS margin instead (which you already have in .article-desc). -->
+                    <p class="article-desc">Rugged visuals. Eccentric and borderline insane characters.
+                    Message of Independence and Defiance. No, this is not the latest punk rock release.
+                    This is Gachiakuta, a world imbued with a style and personality that oozes with respect
+                    for the downtrodden, and acts as a rallying cry for defining yourself in a world that dares
+                    to reject you.
+                    <br>
+                    <p class="article-desc">Based on the manga by Kei Urana, the post-apocalyptic series follows Rudo, an aggressive
+                    boy who is accused of murdering his real father. On his quest to find the real killer, he Joins
+                    a group of powered individuals known as the Cleaners, whose connection to possessions called
+                    "Vital Instruments" empowers them to take down monsters known as Trash Beasts.</p>
+                    <br>
+                     <p class="article-desc">One of the most unique aspects of manga is the endless creativity of its best creators,
+                    delightingin showing readers new and original landscapes that come entirely from their head.
+                    Of the mangaka recently, Urana’s keen knack for worldbuilding, character design, and aesthetic
+                    are some of the strongest to date. Urana makes a world that is downtrodden, discarded, and
+                    unfair, painting every scene with a grim and dirt. Each page, each panel is colored in gorgeous
+                    black ink, detailing every single location as an organism that has lived a horrid life. Nothing
+                    in this world is pure or clean yet its raw beauty has made it a memorable environment for the
+                    characters to explore.</p>
+                    <br>
+                    <p class="article-desc">Therefore, it is imperative to have characters who exhibit that dirtiness and hardness in both
+                    design and personality, and the cast of Gachiakuta fits the world like Rudo’s gloves. The main
+                    protagonist, Rudo, is an angry, emotionally volatile, and violent boy, whose personality
+                    perfectly reflects the harshness of the world every time he speaks. He is surrounded by a rugged
+                    pack of characters such as a nice-looking girl whose carefree attitude hides a bloody past, a
+                    (Here’s your word of the day) masochistic clawed man responsible for some of the most deranged
+                    facial expressions in manga, and even a girl who can transform into a kaiju. (I did not make
+                    that last one up)</p>
+                        <br>
+                    <p class="article-desc"> While these are great attributes for any new manga to distinguish itself, the real strength in
+                    the series is the beating heart behind the mayhem and anarchy. Gachiakuta, at its core, is not
+                    about violence or epic battles, but recognizing that everything has value, and a person’s worth
+                    should never be easily discarded. Many of the characters are defined by arcs of independence and
+                    self-worth, overcoming their pasts to create a present where they can be free to live as they
+                    want. Many of the series’ most emotional moments come from characters making the decision to
+                    stay true to their identity or make peace with their flaws so they can improve for those they
+                    care about. This theme is baked so much into the series that it even influences the power
+                    system: everything has a value and someone who cares for it, and the more you care for even the
+                    most useless inanimate objects, the better it becomes</p>
+                    <br>
+                    <!-- NOTE (GOOD): Nice use of <aside> and <blockquote> for the pull quote!
+                         This is correct semantic usage. The pull quote content is well-chosen too. -->
+                    <aside class="article-aside">
+                    <blockquote>
+                    <p class="article-pull-quote"> ...everything has a value and someone who cares for it, and the more you care for even the
+                                    most useless inanimate objects, the better it becomes.
+                    </p>
+                    </blockquote>
+                    </aside>
+                    <!-- NOTE: Minor typo: "proides" → "provides", "looses" → "loose" -->
+                    <p class="article-desc">Gachiakuta has a world that oozes creativity and originality that also proides a space to tell
+                    profound and human themes when the time comes. Its characters perfectly balance an effortless
+                    sense of cool, being intensely human in their personality and flaws, all while having a few
+                    screw looses in the process. It has an utterly unique artistic style that shows the power a
+                    creator has when allowed to let loose in the world of comic books. And beyond that, it tells the
+                    story of accepting imperfections, improving your faults, and recognizing the value in what other
+                    people dismiss as trash.</p>
+                </div>
+            </article>
+
+            <!-- NOTE (GOOD): The article is well-written and exceeds the 500-word minimum.
+                 Great voice and genuine enthusiasm for the subject matter! -->
+
+            <div class="section-link-wrap">
+                <a href="#" class="section-link">Read On: How Gachiakuta Perfectly Adapts the Manga</a>
+            </div>
+
+            <!-- NOTE: The related articles section is a good idea, but there are issues:
+                 1. These should NOT use <h1> tags. You already have an <h1> on this page.
+                    Each page should have only ONE <h1>. Use <h3> or <h4> for related article titles.
+                 2. The last Related-Article div is missing its closing </div> tag.
+                 3. Consider wrapping all related articles in a <section> or <aside> with a heading
+                    like "Related Articles" for better semantics. -->
+            <div class="Related-Article">
+                <figure class="Related-Article-Image">
+                    <!-- NOTE: Using width="150" in HTML is okay but CSS is preferred for sizing.
+                         Also add loading="lazy" for performance. -->
+                    <img src="images/Perfect-Blue-Rerelease.webp" alt="Visual of released 90s anime" width="150">
+                </figure>
+                <div class="Related-Article-Title">
+                    <h1 class="RA-Title">Satoshi’s Kon Chilling Debut, Perfect Blue, Will Release as a 4k Steelbook set </h1>
+                </div>
+            </div>
+            <div class="Related-Article">
+                <figure class="Related-Article-Image">
+                    <img src="images/Witch-Hat-Atelier-Visual.webp" alt="New Anime Release" width="150">
+                </figure>
+                <div class="Related-Article-Title">
+                    <h1 class="RA-Title">Anime Adaptation of Witch Hat Atelier will Release Both as Sub and Dub</h1>
+                </div>
+            </div>
+                <!-- NOTE: This last Related-Article is missing its closing </div> tag! -->
+                <div class="Related-Article">
+                <figure class="Related-Article-Image">
+                    <img src="images/MHA-Marathon-Visual.webp" alt="Celebration of Popular Anime" width="150">
+                </figure>
+                <div class="Related-Article-Title">
+                    <h1 class="RA-Title">Toho plans marathon of MHA Seasons 1-3 to Celebrate Franchise’s 10 Year Anniversary</h1>
+                </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="page-footer" role="contactinfo">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <p class="footer-brand"><i class="fa-solid fa-camera" aria-hidden="true"></i> Animation Magazine</p>
+                <p class="footer-tagline">Visual stories. Bold perspectives.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Explore</p>
+                <nav class="footer-nav" aria-label="Explore links">
+                    <a href="#" class="footer-link">Stories</a>
+                    <a href="#" class="footer-link">Blog</a>
+                    <a href="#" class="footer-link">Podcast</a>
+                    <a href="#" class="footer-link">Gallery</a>
+                </nav>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Company</p>
+                <nav class="footer-nav" aria-label="Company links">
+                    <a href="#" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Videos</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </nav>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Follow Us</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link" aria-label="Follow us on Instagram"><i
+                            class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on X (Twitter)"><i
+                            class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on Snapchat"><i class="fa-brands fa-snapchat"
+                            aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on TikTok"><i class="fa-brands fa-tiktok"
+                            aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on YouTube"><i class="fa-brands fa-youtube"
+                            aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2026 Animation Magazine. Built by Castille Web Designers</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

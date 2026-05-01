@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- NOTE: Same as homepage — needs a UNIQUE title.
+         Example: "About Us & Our Team | Animation Magazine" -->
+    <title>Animation Magazine</title>
+
+    <!-- SEO MEAT TAGS -->
+    <meta name="description"
+        content="Animation Magazine is a culture media magazine dedicated to promoting animation. Discover photography, design, filmaking, and brand indentity stories from creators worldwide.">
+    <meta name="keywords"
+        content="animation, photography, visual storytelling, design, filmaking, brand identity, FRAME magazine">
+    <meta name="author" content="FRAME Magazine - CMI-3315-002 Web Design">
+
+    <!-- OPEN GRAPH - OG -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://okraishan.github.io/frame-project/">
+    <meta property="og:title" content="FRAME - Creative Media Magazine">
+    <meta property="og:description"
+        content="FRAME is a creative media magazine dedicated to visual storytelling. Discover photography, design, filmaking, and brand indentity stories from creators worldwide.">
+    <meta property="og:image" content="https://okraishan.github.io/frame-project/assets/images/frane-og.webp">
+    <!-- W:1200 - H:630 -->
+
+    <!-- TWITTER TAGS -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FRAME - Creative Media Magazine">
+    <meta name="twitter:description"
+        content="FRAME is a creative media magazine dedicated to visual storytelling. Discover photography, design, filmaking, and brand indentity stories from creators worldwide.">
+    <meta name="twitter:image" content="https://okraishan.github.io/frame-project/assets/images/frane-og.webp">
+
+    <!-- NOTE: This page loads the SAME fonts as index.html (good!) but Main-Article.html and
+         Types-of-Articles-Offered.html load DIFFERENT fonts. Make them all match. -->
+    <!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Oswald:wght@200..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <!-- ICONs -->
+    <!-- ICONs -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="page-header" role="banner">
+        <span class="nav-logo">Animation Magazine</span>
+
+
+        <input type="checkbox" id="ham-toggle" class="ham-checkbox">
+        <label for="ham-toggle" class="ham-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav class="main-nav" aria-label="Main naviagtion">
+            <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+            <a href="Main-Article.html" class="nav-link">Main Article</a>
+            <a href="Types-of-Articles-Offered.html" class="nav-link">Types of Articles Offered</a>
+            <a href="About.html" class="nav-link">About</a>
+            <a href="Gallery.html" class="nav-link">Gallery</a>
+        </nav>
+        <a href="#" class="nav-cta">Subscribe to Our Magazine</a>
+    </header>
+
+
+    <!-- MAIN -->
+    <!-- NOTE: The comment "Used Claude to check for Semantic Html" followed by ">>" — the extra ">"
+         will render as visible text on the page. Remove the stray ">". Also, for future reference,
+         you don't need to disclose tool usage in your code comments. -->
+  <!--Used Claude to check for Semantic Html-->>
+
+    <main>
+        <!-- NOTE: aria-labelledby="Publication-heading" references an ID that doesn't exist.
+             Add id="Publication-heading" to your <h1> below to make this work. -->
+        <section class="Publication-Mission" aria-labelledby="Publication-heading">
+            <div class="PM-Title-Holder">
+            <h1 class="PM-Title">Our Mission</h1>
+            <!-- NOTE: This <p> tag is missing its closing </p> tag. Add </p> after "medium." -->
+            <!-- NOTE (GOOD): Nice mission statement content — clear and purposeful! -->
+            <p class="PM-Title-Subtitle">For over 35 years, we have been committed to be
+                a source for information about the art of animation for people to make
+                informed decisions about operating both as a figure and consumer of the
+                medium.
+            </p>
+            </div>
+
+        <!-- NOTE: MISSING CONTENT — The rubric requires "Team member profiles with PHOTOS" (plural).
+             You only have ONE team member. Add at least 2-3 more team members with photos and titles.
+             Consider editors, writers, designers, etc. to make this feel like a real publication. -->
+        <div class="Team-Page">
+            <div class="Figure-Holder">
+                <figure class="Team-Member">
+                    <!-- NOTE (GOOD): Good alt text on the team photo! -->
+                    <img src="images/Jean-Thoren.webp" alt="Ms. Jean Thoreau">
+                </figure>
+                <div class="Figure-details">
+                <!-- NOTE: class="" is an empty class attribute — either add a class name or remove it.
+                     Also, the <br> inside the <h2> is unnecessary — remove it. -->
+                <h2 class="" >Jean Thoren, President/Publisher<br></h2>
+                </div>
+            </div>
+
+            <!-- NOTE: For contact information, use the semantic <address> element instead of
+                 <h3> and <p>. The <address> element is specifically designed for contact info.
+                 Example:
+                 <address>
+                     <p>26500 W. Agoura Rd. Ste. 102-651, CA 91302</p>
+                     <p><a href="tel:+18188832884">(818) 883-2884</a></p>
+                 </address>
+
+                 Also, class="Phone Number" has a SPACE, which creates TWO classes ("Phone" and "Number").
+                 Use a hyphen: class="Phone-Number" -->
+            <div class="Official-Contact">
+                <h3 class="Address">Address:26500 W. Agoura Rd. Ste. 102-651<br>CA 91302</h3>
+                <p class="Phone Number">(818) 883-2884</p>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="page-footer" role="contactinfo">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <p class="footer-brand"><i class="fa-solid fa-camera" aria-hidden="true"></i> Animation Magazine</p>
+                <p class="footer-tagline"></p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Explore</p>
+                <nav class="footer-nav" aria-label="Explore links">
+                    <a href="#" class="footer-link">Stories</a>
+                    <a href="#" class="footer-link">Blog</a>
+                    <a href="#" class="footer-link">Podcast</a>
+                    <a href="#" class="footer-link">Gallery</a>
+                </nav>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Company</p>
+                <nav class="footer-nav" aria-label="Company links">
+                    <a href="#" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Videos</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </nav>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Follow Us</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link" aria-label="Follow us on Instagram"><i
+                            class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on X (Twitter)"><i
+                            class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on Snapchat"><i class="fa-brands fa-snapchat"
+                            aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on TikTok"><i class="fa-brands fa-tiktok"
+                            aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on YouTube"><i class="fa-brands fa-youtube"
+                            aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2026 Animation Magazine. Built by Castille Web Designers</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
+

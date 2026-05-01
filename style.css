@@ -1,0 +1,1469 @@
+
+/* ==============================================
+   CSS Variables
+   ============================================== */
+/* NOTE (GOOD): Nice job defining CSS custom properties! You have variables for colors,
+   fonts, font sizes, spacing, padding, border radius, transitions, and layout widths.
+   This covers many of the rubric requirements for CSS variables. */
+/* NOTE: However, you're MISSING variables for:
+   - shadows (required per rubric)
+   - multiple color variables (you only have 2 colors — add text color, surface color, etc.)
+   - Consider adding responsive font sizes using clamp() like in the styles.css file */
+:root{
+   --background-color: #000000;
+   --header-color: #A80000;
+
+   /* TIP: You need more color variables for a proper design system.
+      Add at least these — uncomment and use them throughout your CSS:
+   --color-text: #1a1a1a;
+   --color-text-light: #555555;
+   --color-background: #ffffff;
+   --color-surface: #f5f5f5;
+   --color-accent: #A80000;
+   --color-white: #ffffff;
+   */
+
+   /* Typograhy */
+   --font-headings: 'Fira Sans Condensed', sans-serif;
+   --font-subheadings: 'Oswald', sans-serif;
+   --font-body: 'Quicksand', sans-serif;
+
+   /* Font Sizes */
+   /* TIP: Replace these with clamp() values for a responsive typography system.
+      Uncomment these and delete the fixed ones below:
+   --font-size-heading: clamp(2rem, 4vw + 1rem, 3rem);
+   --font-size-subheading: clamp(1rem, 1.5vw + 0.5rem, 1.25rem);
+   --font-size-body: clamp(0.9rem, 1vw + 0.5rem, 1rem);
+   --font-size-card-title: clamp(1rem, 1.5vw + 0.5rem, 1.25rem);
+   --font-size-pull-quote: clamp(1.25rem, 2vw + 0.5rem, 1.75rem);
+   */
+   --font-size-heading: 3rem;
+   --font-size-subheading: 1.25rem;
+   --font-size-body: 1rem;
+
+   /* Spacing */
+   --space-body: 1.6;
+   --margin-spacing:2.5rem;
+
+   /* Section Padding */
+   /* TIP: .0025rem is essentially 0px padding. Your sections look crammed because of this.
+      Fix it — uncomment this line and delete the broken one below:
+   --section-padding: 3rem 1.5rem;
+   */
+   --section-padding: .0025rem .0025rem;
+   --hero-padding: 10rem 5rem;
+   --header-padding: 1.125rem 3rem;
+
+   /* Border Radius */
+   --radius-lg: 2rem;
+
+   /* NOTE: You're MISSING shadow variables. The rubric requires them.
+      Uncomment these:
+   --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.08);
+   --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+   */
+
+   /* Transitions */
+   --transition-base: 0.3s ease;
+
+
+   /* Layout Max Widths */
+   --max-width-content: 40rem;
+
+   /* Grid Gap Values */
+   --grid-gap-sm: 1rem;
+}
+
+
+/* ==============================================
+   RESET & BASE STYLES
+   ============================================== */
+/* NOTE: You have DUPLICATE reset rules here. The * reset and html rules appear TWICE.
+   Remove the first set (lines 47-56) — you only need one reset block. */
+* {
+   padding: 0;
+   margin: 0;
+   box-sizing: border-box;
+}
+
+html {
+   font-size: 1rem;
+   scroll-behavior: smooth;
+}
+*,
+*:before,
+*:after {
+   padding: 0;
+   margin: 0;
+   box-sizing: border-box;
+}
+
+html {
+   font-size: 1rem;
+   scroll-behavior: smooth;
+}
+
+body {
+   padding-top: 4rem;
+   font-family: var(--font-body);
+   /* NOTE: --color-text and --color-background are NOT defined in your :root variables!
+      You defined --background-color and --header-color. Either rename them to match,
+      or add --color-text and --color-background to :root. Right now these resolve to nothing. */
+   color: var(--color-text);
+   font-size: var(--font-size-body);
+   background-color: var(--color-background);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+   font-family: var(--font-headings);
+}
+
+a {
+   color: inherit;
+   text-decoration: none;
+}
+
+img {
+   max-width: 100%;
+   height: auto;
+   display: block;
+}
+
+button{
+   /* NOTE: cursor: none HIDES the cursor entirely — users won't see their mouse
+      over buttons! You almost certainly want cursor: pointer instead. */
+   cursor: none;
+   border: none;
+   background: none;
+}
+
+
+/* ==============================================
+   HEADER
+   ============================================== */
+
+   /* NOTE (GOOD): Using flexbox for the header layout is correct! Fixed positioning
+      with z-index for a sticky header is well done. */
+   .page-header{
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 1em;
+   background-color: var(--background-color);
+   /* NOTE: #ffff is technically valid (4-digit hex with alpha) but unusual.
+      Use #fff (3-digit) or #ffffff (6-digit) for clarity. */
+   color: #ffff;
+   font-size: .5rem;
+   text-transform: uppercase;
+   font-weight: 500;
+   /* NOTE: letter-spacing: 1.6 is MISSING its unit. Should be 1.6px or 1.6em.
+      Without a unit, this value is invalid and gets ignored by the browser. */
+   letter-spacing: 1.6;
+   padding: 1.125rem 3rem;
+   text-align: center;
+   position: fixed;
+   width: 100%;
+   left: 0;
+   top: 0;
+   z-index: 100;
+}
+
+.nav-logo{
+    font-family: var(--font-headings);
+   font-size: 1rem;
+   text-transform: uppercase;
+   font-weight: 700;
+   letter-spacing: .188rem; 
+   text-align: left;
+}
+
+.ham-checkbox{
+    display: none
+}
+
+.ham-btn{
+      display: none;
+   flex-direction: column;
+   gap: .31rem;
+   cursor: pointer;
+   padding: .25rem;
+}
+
+.ham-btn span{
+    display: block;
+   width: 1.5rem;
+   height: .125rem;
+   background-color: #ffff;
+   transition: all var(--transition-base);
+   transform-origin: center;
+}
+
+.main-nav{
+    display: flex;
+    gap: 1.25rem
+}
+
+.nav-link{
+    position: relative;
+    color: #ffff;
+    font-size: var(--font-size-body);
+    text-decoration: none;
+    gap: 1.25rem;
+}
+
+.nav-link:active{
+    color: var(--header-color);
+}
+
+.nav-link:hover{
+       transform: translateY(3px);
+}
+
+.nav-link:focus{
+    /* NOTE: .0063rem = about 0.1px — this focus outline is INVISIBLE.
+       For accessibility, focus outlines should be at least 2px.
+       Change to: outline: 2px solid var(--header-color);
+       The rubric specifically requires "Visible :focus styles for keyboard navigation". */
+    outline: .0063rem solid var(--header-color);
+}
+
+/* NOTE: DESIGN ISSUE — In the screenshot, the "Subscribe" CTA button is tiny and
+   nearly unreadable because of 1px 2px padding and a near-invisible border.
+   Replace the entire .nav-cta rule with this fixed version — uncomment below:
+
+.nav-cta {
+   background-color: var(--header-color);
+   border-radius: var(--radius-lg);
+   color: #fff;
+   border: 2px solid var(--header-color);
+   padding: 0.5rem 1.25rem;
+   font-size: 0.75rem;
+   font-weight: 600;
+   text-decoration: none;
+   animation: heartbeat 1.5s ease-in-out infinite;
+   transition: all var(--transition-base);
+}
+
+.nav-cta:hover {
+   background-color: #fff;
+   color: var(--header-color);
+}
+*/
+.nav-cta{
+   background-color: #ffff;
+   border-radius: var(--radius-lg);
+    color: red;
+    border: .0063rem solid var(--header-color);
+    padding: 1px 2px;
+    text-decoration: none;
+     animation: heartbeat 1.5s ease-in-out infinite;
+   transition: all var(--transition-base);
+}
+
+@keyframes heartbeat {
+   0%, 100% {
+      transform: scaleX(1);
+   }
+   10%, 30% {
+      transform: scaleX(1.1);
+   }
+   20%, 40% {
+      transform: scaleX(1);
+   }
+}
+/* ==============================================
+   HERO/ HOME ARTICLES
+   ============================================== */
+.hero-section{
+   padding: 10rem 11rem;
+   background-color:#b9bfc46b;
+   display: flex;
+   flex-direction: row;
+   justify-content: space-between;
+   align-items: center;
+   gap: 1.5rem;
+   overflow: hidden;
+   position: relative;
+}
+
+.hero-content{
+   display: flex;
+   flex-direction: column;
+   position: relative;
+   gap: 1.125rem;
+}
+
+.hero-label{
+   font-family: var(--font-headings);
+   font-size: var(--font-size-heading);
+   font-weight: 500;
+   color: var(--header-color);
+}
+
+.hero-title{
+   font-family: var(--font-subheadings);
+   font-size: var(--font-size-subheading);
+   text-transform: uppercase;
+}
+
+.hero-subtitle{
+   font-family: var(--font-body);
+   font-size: var(--font-size-body);
+}
+  
+.hero-image-wrapper{
+   display: block;
+   position: relative;
+     object-position: center;
+}
+   .hero-image{
+   position: relative;
+   border-radius: 1rem;
+   width: 100%;
+   border: .0063rem solid #A80000;
+   display: block;
+   object-position: center;
+   }
+.hero-button{
+   display: flex;
+   gap: .625rem;
+}
+
+.hero-button-holder{
+    display: inline-block;
+   text-decoration: none;
+      background-color: var(--header-color);
+   color: #ffff;
+   border-radius: 1.875rem;
+   margin-right: .75rem;
+   padding: 1rem 2rem;
+}
+
+
+
+/* Zoom In (Scale Up) */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* ==============================================
+   / HOME ARTICLES
+   ============================================== */
+
+/* NOTE: MAJOR DESIGN ISSUE — In the screenshot, the "Recent Stories" cards are
+   crammed into a tiny ~20% wide column on the far left side of the page. The cards
+   then overflow because they're set to 150% width. This is the BIGGEST layout bug.
+
+   ROOT CAUSE: .image-featured is set to width: 20%, and .image-card to width: 150%.
+   These fight each other and break the layout completely.
+
+   FIX: Remove the .image-featured wrapper in your HTML (it's not needed), OR
+   replace the entire HOME ARTICLES section with this corrected version — uncomment below:
+
+.image-section {
+    padding: 3rem 1.5rem;
+    margin-top: 1.25rem;
+}
+
+.section-intro {
+    text-align: center;
+    margin-bottom: var(--margin-spacing);
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 62.5rem;
+    margin: 0 auto;
+}
+
+.image-featured {
+    width: 100%;
+    display: contents;
+}
+
+.image-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.image-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.home-image-thumbnail {
+    width: 100%;
+    height: 12rem;
+    object-fit: cover;
+    object-position: center;
+}
+
+.image-info {
+    padding: 1.25rem 1.5rem;
+    background-color: var(--header-color);
+    color: #fff;
+}
+
+.image-title {
+    font-size: var(--font-size-subheading);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+}
+
+   END OF FIX — delete everything between here and the MAIN ARTICLE section,
+   then uncomment the block above. */
+
+.image-section {
+    padding: var(--section-padding);
+    margin-top: 1.25rem;
+}
+
+ .section-intro {
+      text-align: center;
+      margin-bottom: var(--margin-spacing);
+   }
+
+.intro-grid {
+    display: grid;
+   grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.image-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--color-background);
+    margin-bottom: 20px;
+    width: 150%;
+}
+
+/* NOTE (GOOD): Excellent use of scroll-driven animations with animation-timeline: view()!
+   The staggered delays (0s, 0.2s, 0.4s, 0.6s) create a nice cascading effect.
+   This is advanced CSS and shows good understanding of modern animation APIs. */
+/* Staggered zoomIn animation for video cards */
+.image-card:nth-child(1) {
+    animation: zoomIn 0.6s ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+
+.image-card:nth-child(2) {
+    animation: zoomIn 0.6s ease 0.2s both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+
+.image-card:nth-child(3) {
+    animation: zoomIn 0.6s ease 0.4s both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+
+.image-card:nth-child(4) {
+    animation: zoomIn 0.6s ease 0.6s both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+
+.home-image-thumbnail{
+   width: 100%;
+   object-fit: cover;
+   object-position: center;
+}
+.image-featured {
+    width: 20%;
+    display: block;
+}
+
+.image-info {
+    padding: 1.5rem 1.75rem;
+    background-color:#A80000;
+    color: #ffff;
+}
+
+.image-title {
+    font-size: var(--font-size-card-title);
+    font-weight: 700;
+    color: #ffff;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+/* ==============================================
+   MAIN ARTICLE
+   ============================================== */
+
+/* NOTE: MULTIPLE DESIGN ISSUES visible in the screenshot:
+   1. The hero image sits on an ORANGE background — looks like a debug/placeholder color
+   2. Article body text is RED — extremely hard to read for long-form content
+   3. Text spans edge-to-edge with NO max-width — line length is way too long
+      (rubric recommends 60-75 characters per line)
+   4. Pull quote doesn't visually stand out from body text
+   5. Related articles have tiny 150px images and no side-by-side layout
+   6. No "Related Articles" heading above those cards
+
+   Replace the entire MAIN ARTICLE section with this corrected version — uncomment below:
+
+.article-section {
+   max-width: 50rem;
+   margin: 0 auto;
+   padding: 2rem 1.5rem;
+}
+
+.article-title {
+   font-family: var(--font-headings);
+   font-size: var(--font-size-heading);
+   text-align: center;
+   color: #1a1a1a;
+   margin-bottom: 0.5rem;
+}
+
+.section-heading {
+   margin-top: 1.5rem;
+   text-align: center;
+   color: var(--header-color);
+}
+
+.article-subheading {
+   font-family: var(--font-subheadings);
+   font-size: var(--font-size-subheading);
+   text-align: center;
+   color: #555;
+   margin-bottom: 2rem;
+}
+
+.article-desc {
+   margin-top: 0;
+   margin-bottom: 1.5rem;
+   text-align: left;
+   color: #1a1a1a;
+   font-family: var(--font-body);
+   font-size: 1.05rem;
+   line-height: 1.7;
+   max-width: 65ch;
+   margin-left: auto;
+   margin-right: auto;
+}
+
+.article-pull-quote {
+   font-weight: 700;
+   font-family: var(--font-subheadings);
+   font-size: 1.5rem;
+   text-align: center;
+   color: var(--header-color);
+   border-left: 4px solid var(--header-color);
+   padding: 1rem 2rem;
+   margin: 2rem auto;
+   max-width: 40rem;
+   font-style: italic;
+}
+
+.article-image-wrapper {
+   margin-top: 0;
+   background-color: #1a1a1a;
+   overflow: hidden;
+}
+
+.article-image {
+   display: block;
+   margin: auto;
+   width: 100%;
+   max-height: 25rem;
+   object-fit: cover;
+}
+
+.section-link-wrap {
+   text-align: center;
+   font-family: var(--font-body);
+   font-size: var(--font-size-body);
+   margin: 2rem 0;
+}
+
+.section-link-wrap a {
+   color: #fff;
+   background-color: var(--header-color);
+   padding: 0.75rem 2rem;
+   border-radius: 2rem;
+   display: inline-block;
+   transition: all var(--transition-base);
+}
+
+.section-link-wrap a:hover {
+   background-color: #8a0000;
+   transform: translateY(-2px);
+}
+
+.Related-Article {
+   display: flex;
+   align-items: center;
+   gap: 1.5rem;
+   border-radius: var(--radius-lg);
+   background-color: var(--header-color);
+   padding: 1rem 1.5rem;
+   margin-bottom: 1rem;
+   max-width: 50rem;
+   margin-left: auto;
+   margin-right: auto;
+   transition: transform var(--transition-base);
+}
+
+.Related-Article:hover {
+   transform: translateY(-3px);
+}
+
+.Related-Article-Image img {
+   width: 6rem;
+   height: 4rem;
+   object-fit: cover;
+   border-radius: 0.5rem;
+}
+
+.RA-Title {
+   color: #fff;
+   font-family: var(--font-subheadings);
+   font-size: var(--font-size-subheading);
+   text-align: left;
+}
+
+   END OF ARTICLE FIX */
+
+  .article-title{
+   font-family: var(--font-headings);
+   font-size: var(--font-size-heading);
+   text-align: center;
+  }
+
+  .section-heading{
+   margin-top: 1.5rem;
+  }
+
+  .article-subheading{
+   font-family: var(--font-subheadings);
+   font-size: var(--font-size-subheading);
+   text-align: center;
+  }
+
+   .article-desc{
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+   text-align: center;
+   /* NOTE: RED body text (#A80000) — change to dark color for readability.
+      Use: color: #1a1a1a; */
+   color: var(--header-color);
+   font-family: var(--font-body);
+   font-size: var(--font-size-body);
+   line-height: 1.6;
+   /* TIP: ADD max-width to constrain line length. Without it, text runs
+      edge-to-edge which makes lines 150+ characters long (should be 60-75).
+      Add these two lines:
+   max-width: 65ch;
+   margin-left: auto;
+   margin-right: auto;
+   */
+}
+
+.article-pull-quote{
+   font-weight: 700;
+   font-family: var(--font-subheadings);
+   font-size: 1.5rem;
+   text-align: center;
+   /* NOTE: The pull quote doesn't stand out from body text in the screenshot.
+      Add visual distinction — uncomment these:
+   color: var(--header-color);
+   border-left: 4px solid var(--header-color);
+   padding: 1.5rem 2rem;
+   margin: 2.5rem auto;
+   max-width: 35rem;
+   font-style: italic;
+   background-color: #f9f9f9;
+   border-radius: 0 0.5rem 0.5rem 0;
+   */
+}
+
+.section-link-wrap{
+   text-align: center;
+   font-family: var(--font-body);
+   font-size: var(--font-size-body);
+   color: var(--header-color);
+   font-weight: 600;
+   margin-bottom: .938rem;
+}
+
+.article-image-wrapper{
+   margin-top: 2rem;
+   /* TIP: DESIGN ISSUE — orange background is visible behind the hero image.
+      This looks like a leftover debug/test color. Change to a dark neutral:
+   background-color: #1a1a1a;
+   */
+   background-color: orange;
+}
+
+.article-image{
+   display: block;
+   margin: auto;
+   /* TIP: Add these to make the hero image fill the wrapper properly:
+   width: 100%;
+   max-height: 25rem;
+   object-fit: cover;
+   */
+}
+
+/* NOTE: DESIGN ISSUE — Related articles show as full-width red blocks with
+   tiny 150px images stacked above the title. They should use FLEXBOX to put the
+   image and title side-by-side. Replace with the uncommented version above,
+   or add display: flex to the current rule: */
+.Related-Article{
+   display: block;
+   border-radius: var(--radius-lg);
+   background-color: #A80000;
+   padding: 1.25rem 5rem;
+   margin-bottom: 1.5rem;
+   /* NOTE: Change display: block to this for side-by-side layout:
+   display: flex;
+   align-items: center;
+   gap: 1.5rem;
+   max-width: 50rem;
+   margin-left: auto;
+   margin-right: auto;
+   */
+}
+
+.Related-Article:hover {
+   transform: translateY(-5px);
+}
+
+.Related-Article:active {
+   transform: translateY(1px);
+   background-color: #A80000;
+}
+
+.RA-Title{
+   color: #ffff;
+   font-family: var(--font-subheadings);
+   font-size: var(--font-size-subheading);
+   text-align: center;
+}
+/* ==============================================
+   GALLERY / IMAGES
+   ============================================== */
+/* NOTE: The Gallery page actually looks the BEST of all your pages — the 3-column
+   grid works well! A few improvements needed:
+   1. Remove the hardcoded width="150" from your HTML — let CSS size the images
+   2. Add hover effects and shadows for polish
+   3. Add padding to the gallery section
+   4. The images are currently different heights — use object-fit to normalize
+
+   Uncomment this improved version:
+
+.Image-Gallery {
+   padding: 2rem 2rem 3rem;
+}
+
+.Images-Page {
+   padding: 1rem 0 2rem;
+}
+
+.IM-grid {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 1.5rem;
+   max-width: 56rem;
+   margin: 0 auto;
+}
+
+.Key-Image-Placed {
+   border-radius: 0.75rem;
+   overflow: hidden;
+   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+   transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.Key-Image-Placed:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.Key-Image-Placed figure img {
+   width: 100%;
+   height: auto;
+   display: block;
+}
+
+.Cover-Date {
+   padding: 0.75rem 1rem;
+   background-color: #fff;
+}
+
+.Date {
+   font-family: var(--font-subheadings);
+   font-size: 1rem;
+   color: #1a1a1a;
+}
+
+.IM-Title {
+   font-family: var(--font-headings);
+   font-size: var(--font-size-heading);
+   text-align: center;
+   color: var(--header-color);
+}
+
+   END OF GALLERY FIX */
+
+   .IM-grid{
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 1em;
+   max-width: 50rem;
+   margin: 0 auto;
+   margin-bottom: 1rem;
+    margin-top: 1rem;
+   }
+
+   .IM-Title{
+      font-family: var(--font-headings);
+      font-size: var(--font-size-heading);
+      text-align: center;
+      color: var(--header-color);
+   }
+
+   .Cover-Date{
+      text-align: left;
+   }
+
+   .Date{
+      font-family: var(--font-subheadings);
+      font-size: var(--font-size-subheading);
+   }
+
+   /* TIP: Add hover effects for gallery items:
+   .Key-Image-Placed {
+      transition: transform var(--transition-base);
+   }
+   .Key-Image-Placed:hover {
+      transform: translateY(-4px);
+   }
+   */
+
+   /* ==============================================
+   ABOUT
+   ============================================== */
+
+/* NOTE: DESIGN ISSUES visible in the screenshot:
+   1. The ">" character is visible at the top of the page (from broken HTML comment)
+   2. The team member card has a plain gray background — looks unpolished
+   3. The photo has a raw red border (border: 1px solid red) — use a more refined style
+   4. Only 1 team member — rubric requires plural "profiles"
+   5. Contact info section is bare — needs more structure
+   6. The name text is vertically misaligned with the photo
+
+   Uncomment this improved version and delete the current About styles below:
+
+.PM-Title-Holder {
+   padding: 3rem 2rem;
+   background-color: var(--header-color);
+}
+
+.PM-Title {
+   color: #fff;
+   text-transform: uppercase;
+   text-align: center;
+   font-size: var(--font-size-heading);
+}
+
+.PM-Title-Subtitle {
+   text-align: center;
+   color: #fff;
+   font-family: var(--font-subheadings);
+   font-size: var(--font-size-subheading);
+   max-width: 50rem;
+   margin: 1rem auto 0;
+   line-height: 1.6;
+}
+
+.Team-Page {
+   padding: 3rem 1.5rem;
+   background-color: #fff;
+   max-width: 50rem;
+   margin: 0 auto;
+}
+
+.Figure-Holder {
+   display: flex;
+   align-items: center;
+   gap: 2rem;
+   padding: 2rem;
+   background-color: #f5f5f5;
+   border-radius: 1rem;
+   margin-bottom: 1.5rem;
+   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.Team-Member {
+   border: none;
+   border-radius: 50%;
+   overflow: hidden;
+   width: 10rem;
+   height: 10rem;
+   flex-shrink: 0;
+}
+
+.Team-Member img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+
+.Figure-details {
+   flex: 1;
+   text-align: left;
+   font-family: var(--font-headings);
+   font-size: var(--font-size-subheading);
+}
+
+.Official-Contact {
+   text-align: center;
+   padding: 2rem 1rem;
+   background-color: #f5f5f5;
+   border-radius: 1rem;
+   margin-top: 1.5rem;
+}
+
+.Address {
+   font-family: var(--font-body);
+   font-size: var(--font-size-body);
+   font-weight: 400;
+   margin-bottom: 0.5rem;
+}
+
+.Phone-Number {
+   font-family: var(--font-body);
+   font-size: var(--font-size-body);
+   color: var(--header-color);
+}
+
+   END OF ABOUT FIX */
+
+.PM-Title-Holder{
+   padding: 2rem 3rem;
+   background-color: var(--header-color);
+  }
+
+  .PM-Title{
+   color:#ffff;
+   text-transform: uppercase;
+   text-align: center;
+  }
+
+  .PM-Title-Subtitle{
+   text-align: center;
+   /* TIP: --color-background is not defined in :root. Use color: #fff; instead. */
+   color: var(--color-background);
+   font-family: var(--font-subheadings);
+   font-size: var(--font-size-subheading);
+  }
+
+  .PM-Body{
+   background-color: var(--color-background);
+   padding:5rem 6rem;
+  }
+
+  .PM-Text{
+   text-align: center;
+  }
+
+  .Team-Page{
+    padding: 5rem 1.25rem;
+   background-color: #ffff;
+   text-align: center;
+  }
+
+  .Team-Member{
+   /* TIP: A raw "red" border looks unpolished. Either remove the border
+      or make the photo circular with overflow: hidden. See uncommented version above. */
+   border: 1px solid red;
+  }
+
+  .Figure-Section{
+   margin: 0 auto;
+   display: flex;
+   align-items: flex-start;
+   gap: 1.5rem;
+   padding: 5rem 1.25rem;
+   text-align: center;
+   max-width: 43.75rem;
+  }
+
+.Figure-Holder {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 3rem 2rem;
+    border-bottom: 1px solid black;
+    /* TIP: Plain "gray" background looks flat and unfinished.
+       Use a lighter, more refined gray: background-color: #f5f5f5;
+       And add a subtle shadow: box-shadow: 0 4px 16px rgba(0,0,0,0.08); */
+    background-color: gray;
+    border-radius: 1.5rem;
+}
+
+.Figure-details{
+   flex: 1;
+   /* TIP: Change to text-align: left; so the name aligns next to the photo
+      instead of floating in the center of empty space. */
+   text-align: center;
+   font-family: var(--font-headings);
+   font-size: var(--font-size-subheading);
+
+}
+
+.Phone-Number{
+   font-family: var(--font-subheadings);
+   font-size: var(--font-size-subheading);
+}
+
+.Address{
+   /* TIP: Address info should NOT be an <h3> with bold heading font.
+      Use regular body font and weight for address text. */
+   font-family: var(--font-subheadings);
+   font-size: var(--font-size-subheading);
+}
+
+   /* ==============================================
+   TYPES / CATEGORIES
+   ============================================== */
+
+/* NOTE: The categories page looks reasonable in the screenshot — the 3-column grid
+   is working and the card layout is decent. Main issues:
+   1. The entire page background is solid red (#A80000) — very intense.
+      Consider adding padding and making the background just a header banner instead
+   2. The cards have no hover effect or shadow — they look flat
+   3. The cards are different heights because images have different aspect ratios —
+      use object-fit: cover with a fixed height to make them uniform
+   4. font-family on .Category-Word is set to a font-SIZE value (copy-paste bug)
+
+   Uncomment this improved version:
+
+.Article-Categories {
+   background-color: var(--header-color);
+   padding: 3rem 2rem;
+}
+
+.Categories-Intro {
+   margin-bottom: 2rem;
+}
+
+.Categories-Title {
+   font-family: var(--font-headings);
+   font-size: var(--font-size-heading);
+   text-align: center;
+   color: #fff;
+}
+
+.Categories-grid {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 1.5rem;
+   max-width: 62.5rem;
+   margin: 0 auto;
+}
+
+.Category-card {
+   display: flex;
+   flex-direction: column;
+   border-radius: 0.75rem;
+   overflow: hidden;
+   background-color: #fff;
+   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+   transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.Category-card:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.Categories-Card-Image img {
+   width: 100%;
+   height: 14rem;
+   object-fit: cover;
+}
+
+.Categories-description {
+   padding: 1.25rem 1rem;
+   background-color: #fff;
+   flex-grow: 1;
+}
+
+.Category-Word {
+   font-family: var(--font-subheadings);
+   font-size: var(--font-size-subheading);
+   text-align: center;
+   color: #1a1a1a;
+}
+
+   END OF CATEGORIES FIX */
+
+   .Article-Categories{
+      background-color: #A80000;
+
+   }
+
+
+.Categories-grid{
+   display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1em;
+    max-width: 62.5rem;
+    margin: 0 auto;
+}
+
+.Category-card{
+      display: flex;
+   flex-direction: column;
+      margin: 0 auto 40px;
+   /* TIP: Add these for polished cards:
+   border-radius: 0.75rem;
+   overflow: hidden;
+   background-color: #fff;
+   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+   transition: transform var(--transition-base);
+   */
+}
+
+/* TIP: Add a hover effect for the cards:
+.Category-card:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+*/
+
+/* TIP: Make all category images the same height:
+.Categories-Card-Image img {
+   width: 100%;
+   height: 14rem;
+   object-fit: cover;
+}
+*/
+
+.Categories-description{
+   padding: 1.5rem 1rem;
+   background-color: #ffff;
+}
+
+.Categories-Title{
+   font-family: var(--font-headings);
+   font-size: var(--font-size-heading);
+   text-align: center;
+   /* TIP: Add color: #fff; so the title is visible on the red background */
+}
+
+.Category-Word{
+   /* NOTE: BUG — font-family is set to var(--font-size-subheading) which is "1.25rem"
+      That's a font SIZE, not a font family name! Fix:
+      font-family: var(--font-subheadings); */
+   font-family: var(--font-size-subheading);
+   font-size: var(--font-size-subheading);
+   text-align: center;
+}
+/* ==============================================
+   FOOTER
+   ============================================== */
+
+/* NOTE: MAJOR DESIGN ISSUE — In ALL screenshots, the footer has NO column layout.
+   Everything is stacked vertically in the center: brand, explore links, company links,
+   social icons — all in one centered stack. The footer HTML has 4 .footer-col divs
+   inside .footer-columns, but there's NO flexbox or grid applied to .footer-columns,
+   so they just stack as block elements.
+
+   Uncomment this complete footer fix:
+
+.page-footer {
+   background-color: #1a1a1a;
+   color: #fff;
+   padding: 3rem 2rem 1.5rem;
+}
+
+.footer-columns {
+   display: grid;
+   grid-template-columns: 2fr 1fr 1fr 1fr;
+   gap: 2rem;
+   max-width: 62.5rem;
+   margin: 0 auto;
+   margin-bottom: 2rem;
+}
+
+.footer-col {
+   text-align: left;
+}
+
+.footer-brand {
+   font-family: var(--font-headings);
+   font-size: 1.1rem;
+   font-weight: 700;
+   margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+   font-size: 0.85rem;
+   color: #aaa;
+}
+
+.footer-col-title {
+   font-family: var(--font-subheadings);
+   font-size: 0.9rem;
+   font-weight: 600;
+   text-transform: uppercase;
+   letter-spacing: 1px;
+   margin-bottom: 0.75rem;
+   color: #fff;
+}
+
+.footer-nav {
+   display: flex;
+   flex-direction: column;
+   gap: 0.4rem;
+}
+
+.footer-link {
+   color: #ccc;
+   font-size: 0.85rem;
+   transition: color var(--transition-base);
+}
+
+.footer-link:hover {
+   color: var(--header-color);
+}
+
+.footer-social {
+   display: flex;
+   gap: 0.75rem;
+}
+
+.social-link {
+   color: #ccc;
+   font-size: 1.1rem;
+   transition: color var(--transition-base), transform var(--transition-base);
+}
+
+.social-link:hover {
+   color: var(--header-color);
+   transform: translateY(-2px);
+}
+
+.footer-bottom {
+   text-align: center;
+   border-top: 1px solid #333;
+   padding-top: 1rem;
+}
+
+.footer-copy {
+   font-size: 0.8rem;
+   color: #888;
+}
+
+   END OF FOOTER FIX */
+
+.page-footer{
+   background-color: #b9bfc46b;
+   padding: 1.125rem 2rem;
+   text-align: center;
+}
+
+/* NOTE: You're MISSING these critical footer layout rules.
+   At minimum, add this to create a proper column layout:
+
+.footer-columns {
+   display: grid;
+   grid-template-columns: 2fr 1fr 1fr 1fr;
+   gap: 2rem;
+   max-width: 62.5rem;
+   margin: 0 auto 1.5rem;
+   text-align: left;
+}
+
+.footer-nav {
+   display: flex;
+   flex-direction: column;
+   gap: 0.4rem;
+}
+
+.footer-social {
+   display: flex;
+   gap: 0.75rem;
+}
+*/
+
+
+/* ==============================================
+   MEDIA QUERIES
+   ============================================== */
+/*  NOTE: The rubric requires TWO breakpoints: Tablet (768px) AND Mobile (480px).
+   Your 768px breakpoint only handles the header and hero — it's missing styles for
+   ALL other sections. Below is your current code plus comprehensive fixes.
+
+   Uncomment the additional rules inside each breakpoint to make ALL pages responsive. */
+
+   @media (max-width: 768px) {
+   /* PROFESSOR (GOOD): Hamburger menu toggle logic works! */
+   .ham-btn{
+    display: flex;
+   }
+
+    .ham-checkbox:checked ~ .main-nav {
+      display: flex !important;
+   }
+
+   .main-nav{
+   display: none !important;
+      flex-direction: column;
+      width: 100%;
+      gap: 0;
+       order: 3;
+
+}
+
+
+   .hero-section {
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5em;
+      padding: 4rem 2.5rem;
+   }
+
+     .hero-section .hero-content {
+      text-align: center;
+   }
+
+   .hero-buttons {justify-content: center;}
+
+   /* TIP: Uncomment ALL of these tablet responsive rules:
+
+   .nav-cta {
+      display: block;
+      text-align: center;
+      width: 100%;
+      order: 4;
+      margin-top: 0.5rem;
+   }
+
+   .intro-grid {
+      grid-template-columns: 1fr;
+      max-width: 30rem;
+   }
+
+   .image-featured {
+      width: 100%;
+   }
+
+   .image-card {
+      width: 100%;
+   }
+
+   .Categories-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+   }
+
+   .IM-grid {
+      grid-template-columns: repeat(2, 1fr);
+   }
+
+   .Figure-Holder {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+   }
+
+   .footer-columns {
+      grid-template-columns: repeat(2, 1fr);
+   }
+
+   .Related-Article {
+      flex-direction: column;
+      text-align: center;
+      padding: 1rem;
+   }
+
+   .article-desc {
+      text-align: left;
+   }
+
+   */
+
+   }
+
+/* NOTE: ADD this 480px mobile breakpoint — uncomment the entire block: */
+/*
+@media (max-width: 480px) {
+
+   .hero-section {
+      padding: 3rem 1.5rem;
+   }
+
+   .hero-label {
+      font-size: 2rem;
+   }
+
+   .hero-title {
+      font-size: 1rem;
+   }
+
+   .intro-grid {
+      grid-template-columns: 1fr;
+   }
+
+   .Categories-grid {
+      grid-template-columns: 1fr;
+   }
+
+   .IM-grid {
+      grid-template-columns: 1fr;
+      max-width: 20rem;
+   }
+
+   .footer-columns {
+      grid-template-columns: 1fr;
+      text-align: center;
+   }
+
+   .footer-social {
+      justify-content: center;
+   }
+
+   .PM-Title-Holder {
+      padding: 1.5rem 1rem;
+   }
+
+   .Figure-Holder {
+      padding: 1.5rem 1rem;
+   }
+
+   .Related-Article {
+      padding: 0.75rem;
+   }
+
+   .RA-Title {
+      font-size: 1rem;
+   }
+}
+*/

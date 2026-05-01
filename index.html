@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- NOTE: Your title should be unique and descriptive, 50-60 characters per the rubric.
+         Example: "Animation Magazine | The #1 Global Authority in Animation" -->
+    <title>Animation Magazine</title>
+
+    <!-- SEO MEAT TAGS -->
+    <meta name="description"
+        content="Animation Magazine is a culture media magazine dedicated to promoting animation. Discover photography, design, filmaking, and brand indentity stories from creators worldwide.">
+    <meta name="keywords"
+        content="animation, photography, visual storytelling, design, filmaking, brand identity, FRAME magazine">
+    <!-- NOTE: The author still says "FRAME Magazine" — update this to "Animation Magazine" -->
+    <meta name="author" content="FRAME Magazine - CMI-3315-002 Web Design">
+
+    <!-- OPEN GRAPH - OG -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://okraishan.github.io/frame-project/">
+    <meta property="og:title" content="FRAME - Creative Media Magazine">
+    <meta property="og:description"
+        content="FRAME is a creative media magazine dedicated to visual storytelling. Discover photography, design, filmaking, and brand indentity stories from creators worldwide.">
+    <meta property="og:image" content="https://okraishan.github.io/frame-project/assets/images/frane-og.webp">
+    <!-- W:1200 - H:630 -->
+
+    <!-- TWITTER TAGS -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FRAME - Creative Media Magazine">
+    <meta name="twitter:description"
+        content="FRAME is a creative media magazine dedicated to visual storytelling. Discover photography, design, filmaking, and brand indentity stories from creators worldwide.">
+    <meta name="twitter:image" content="https://okraishan.github.io/frame-project/assets/images/frane-og.webp">
+
+    <!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Oswald:wght@200..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <!-- ICONs -->
+    <!-- ICONs -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <!-- NOTE: role="banner" is redundant on a <header> element — the browser already
+         assigns that role implicitly. You can safely remove it. Not a big deal, just FYI. -->
+    <header class="page-header" role="banner">
+        <span class="nav-logo">Animation Magazine</span>
+
+
+        <input type="checkbox" id="ham-toggle" class="ham-checkbox">
+        <label for="ham-toggle" class="ham-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <!-- NOTE: "naviagtion" is a typo — should be "navigation". This appears on ALL pages. -->
+        <nav class="main-nav" aria-label="Main naviagtion">
+            <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+            <a href="Main-Article.html" class="nav-link">Main Article</a>
+            <a href="Types-of-Articles-Offered.html" class="nav-link">Types of Articles Offered</a>
+            <a href="About.html" class="nav-link">About</a>
+            <a href="Gallery.html" class="nav-link">Gallery</a>
+        </nav>
+        <a href="#" class="nav-cta">Subscribe to Our Magazine</a>
+    </header>
+
+    <!-- NOTE: CRITICAL BUG — You have a closing </main> tag on line 137 but NO opening <main> tag!
+         The hero section and articles section should be wrapped inside <main>. Add <main> here. -->
+
+      <!-- HERO -->
+        <!-- PROFESSOR: role="Hero banner" is NOT a valid ARIA role. Valid roles are lowercase like
+             "banner", "main", "navigation", etc. Since this is a <section>, either remove the role
+             entirely or use aria-label="Hero banner" instead. -->
+        <section class="hero-section" role="Hero banner">
+            <div class="hero-content">
+                <p class="hero-label">Animation Magazine</p>
+                <h1 class="hero-title">The #1 Global Authority<br>in Animation</h1>
+                <p class="hero-subtitle">For over 35 years, we have been responsible for providing the quickest access<br>
+                and most important information in the art of animation. </p>
+                <div class="hero-button">
+                    <a href="#" class="hero-button-holder">Explore! <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <!-- NOTE (GOOD): Nice descriptive alt text on the hero image! -->
+                <img src="images/Picture-of-Animation.webp" alt="Different styles of animation they cover"
+                    class="hero-image">
+            </div>
+        </section>
+
+         <!-- NOTE: "aria-labelledy" is a typo — should be "aria-labelledby". This typo appears on multiple pages. -->
+         <section id="watch" class="image-section" aria-labelledy="image-header">
+            <div class="home-intro">
+                <h2 class="section-heading" id="image-header">Recent Stories</h2>
+            </div>
+            <div class="intro-grid">
+
+                <div class="image-featured">
+                    <article class="image-card">
+                        <!-- NOTE: type="image" is NOT a valid attribute on <img> tags. Remove it.
+                             Also, add loading="lazy" for images below the fold for performance. -->
+                        <img src="images/Ted-Nichols-Image.webp" alt="Famed cartoon composer dies"
+                            class="home-image-thumbnail" type="image">
+                        <div class="image-info">
+                            <!-- NOTE: <blockquote> is meant for quoted text from external sources.
+                                 These are article headlines/links, not quotes. Use a regular <div> or
+                                 just the <h3> directly. The cite attribute is a nice touch for sourcing
+                                 though — you could keep the URL in a data attribute or a hidden link instead. -->
+                            <blockquote cite="https://www.animationmagazine.net/2026/03/ted-nichols-hanna-barbera-composer-for-the-flintstones-and-scooby-doo-dies-at-97/">
+                            <h3 class="image-title">Famed Hanna-Barbara composer for Scooby-Doo and The Flintstones, Ted
+                                Nichols, has died at 97</h3>
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <article class="image-card">
+                        <!-- NOTE: Same issues — remove type="image", add loading="lazy" -->
+                        <img src="images/Malika-Warrior-Feature.webp" alt="New Producer for Afro-Anime Feature"
+                        class="home-image-thumbnail" type="image">
+                        <div class="image-info">
+                            <blockquote cite="https://www.animationmagazine.net/2026/03/august-media-joins-malika-warrior-queen-afro-anime-feature-from-iyanu-creator-roye-okupe/">
+                            <h3 class="image-title">August Media Joins 'Malika: Warrior Queen'
+                            Afro-Anime Feature from 'Iyanu' Creator Roye Okupe</h3>
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <article class="image-card">
+                        <img src="images/Regular-Show-The-Lost-Tapes.webp" alt="New Season of Regular Show Will Air"
+                        class="home-image-thumbnail" type="image">
+                        <div class="image-info">
+                              <!-- NOTE: "Favoritee" has a typo — should be "Favorite" -->
+                              <blockquote cite="https://www.animationmagazine.net/2026/03/oooooh-regular-show-the-lost-tapes-brings-a-cartoon-network-favorite-back-to-screens-in-may/">
+                                <h3 class="image-title">Ooooh! 'Regular Show: The Lost Tapes' Brings a Cartoon Network Favoritee
+                                    Back to Screens in May
+                                </h3>
+                                </blockquote>
+                        </div>
+                    </article>
+
+                        <article class="image-card">
+                            <!-- NOTE: Image filename has spaces ("Two High School Anime Romances.webp") —
+                                 use hyphens instead: "Two-High-School-Anime-Romances.webp".
+                                 Spaces in filenames can cause issues with some servers. -->
+                            <img src="images/Two High School Anime Romances.webp" alt="Review of Two New Romance Anime Releases"
+                            class="home-image-thumbnail" type="image">
+                            <div class="image-info">
+                                <blockquote cite="https://www.animationmagazine.net/2026/03/high-school-romance-confidential-the-fragrant-flower-blooms-with-dignity-you-and-i-are-polar-opposites/">
+                                    <h3 class="image-title">"High School Romance Confidential: The Fragrant Flower Blooms with Dignity & You and I Are Polar Opposites"</h3>
+                                </blockquote>
+                            </div>
+                    </article>
+                </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <!-- NOTE: role="contactinfo" is NOT a valid ARIA role. The correct one is "contentinfo".
+         However, "contentinfo" is already implicit on <footer>, so you can just remove the role attribute.
+         This same mistake is on ALL your pages. -->
+    <footer class="page-footer" role="contactinfo">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <p class="footer-brand"><i class="fa-solid fa-camera" aria-hidden="true"></i> Animation Magazine</p>
+                <!-- NOTE: This tagline paragraph is empty — either add content or remove it.
+                     Your other pages have "Visual stories. Bold perspectives." — be consistent. -->
+                <p class="footer-tagline"></p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Explore</p>
+                <!-- NOTE (GOOD): Nice use of aria-labels on footer navigation sections! -->
+                <nav class="footer-nav" aria-label="Explore links">
+                    <a href="#" class="footer-link">Stories</a>
+                    <a href="#" class="footer-link">Blog</a>
+                    <a href="#" class="footer-link">Podcast</a>
+                    <a href="#" class="footer-link">Gallery</a>
+                </nav>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Company</p>
+                <nav class="footer-nav" aria-label="Company links">
+                    <a href="#" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Videos</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </nav>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Follow Us</p>
+                <!-- NOTE (GOOD): Excellent use of aria-labels and aria-hidden on social media
+                     icons! This is proper accessibility practice. Well done here. -->
+                <div class="footer-social">
+                    <a href="#" class="social-link" aria-label="Follow us on Instagram"><i
+                            class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on X (Twitter)"><i
+                            class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on Snapchat"><i class="fa-brands fa-snapchat"
+                            aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on TikTok"><i class="fa-brands fa-tiktok"
+                            aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="Follow us on YouTube"><i class="fa-brands fa-youtube"
+                            aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2026 Animation Magazine. Built by Castille Web Designers</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
+
